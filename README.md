@@ -1,28 +1,44 @@
 # CleanRush
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![PyQt6](https://img.shields.io/badge/Interfaz-PyQt6-41CD52)
 ![Windows](https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011-0078D6)
-![Versión](https://img.shields.io/badge/Versión-2.3.0-f59e0b)
+![Sin instalación](https://img.shields.io/badge/Instalaci%C3%B3n-ninguna-f59e0b)
+![Versión](https://img.shields.io/badge/Versi%C3%B3n-2.3.0-f59e0b)
 
-**Limpiador de archivos temporales y cachés para Windows.** Analiza primero, enseña
-exactamente qué va a borrar y solo entonces limpia: papelera de reciclaje, borrado
-permanente, modo simulación y comprobaciones de seguridad por ruta.
+**Limpiador de archivos temporales y cachés para Windows, en un solo ejecutable.**
+Analiza primero, enseña exactamente qué va a borrar y solo entonces limpia: papelera de
+reciclaje, borrado permanente, modo simulación y comprobaciones de seguridad por ruta.
+No hace falta instalar Python ni nada más.
 
 ---
+
+## Descarga
+
+Cada versión es un `.exe` portable. No hay instalador: se descarga la carpeta, se copia
+donde quieras y se ejecuta.
+
+| Versión | Ejecutable | Estado |
+| --- | --- | --- |
+| 2.3.0 | [exe/v2.3.0/CleanRush.exe](exe/v2.3.0/CleanRush.exe) | Actual |
+| 2.2.0 | [exe/v2.2.0/CleanRush.exe](exe/v2.2.0/CleanRush.exe) | Conservada |
+| 2.1.0 | [exe/v2.1.0/CleanRush.exe](exe/v2.1.0/CleanRush.exe) | Conservada |
+| 2.0.1 | [exe/v2.0.1/CleanRush.exe](exe/v2.0.1/CleanRush.exe) | Conservada |
+| 2.0.0 | [exe/v2.0.0/CleanRush.exe](exe/v2.0.0/CleanRush.exe) | Conservada |
+| 1.0.1-beta | [exe/v1.0.1-beta/CleanRush.exe](exe/v1.0.1-beta/CleanRush.exe) | Histórica |
+
+Cada carpeta del ejecutable tiene su propio `LEEME.txt`. Todas llevan las imágenes
+dentro del binario.
 
 ## Qué hace
 
 CleanRush libera espacio eliminando temporales, cachés de navegadores y restos de
 actualizaciones, pero sin borrar a ciegas: primero calcula qué archivos y cuánto espacio
-hay, y presenta el resultado para que el usuario decida. Incluye además dos páginas de
-consulta que solo leen información del disco: **Discos** (salud y volúmenes de cada
-unidad física) y **Mapa** (qué carpetas ocupan el espacio).
+hay, y presenta el resultado para que tú decidas. Incluye además dos páginas de consulta
+que solo leen información del disco: **Discos** (salud y volúmenes de cada unidad física)
+y **Mapa** (qué carpetas ocupan el espacio).
 
 ## Características
 
 - **Analizar antes de limpiar**: tabla con archivos, tamaño y avisos por ubicación.
-- **Modo simulación** por defecto en consola: `--clean` sin `--yes` nunca borra.
 - **Papelera de reciclaje** como modo normal; el borrado permanente exige confirmación
   explícita de que no se puede deshacer.
 - **Reglas de seguridad**: solo se borra dentro de las carpetas elegidas, nunca la raíz
@@ -39,49 +55,49 @@ unidad física) y **Mapa** (qué carpetas ocupan el espacio).
 - **Modo consola** completo con salida JSON.
 - **Trabajo en hilo aparte** con progreso y botón Detener.
 
-## Tecnologías
-
-| Capa | Tecnología |
-| --- | --- |
-| Lenguaje | Python 3.10+ (probado con 3.13.1) |
-| Interfaz | PyQt6 |
-| Sistema | Win32 mediante `ctypes` (papelera, discos, permisos) |
-| Datos | JSON en `%APPDATA%\CleanRush\` |
-| Pruebas | `unittest` (57 pruebas) y prueba de humo de Qt en offscreen |
-| Empaquetado | PyInstaller (`build_exe.bat`) |
-
-## Instalación
-
-```bat
-python -m pip install -r requirements.txt
-```
-
 ## Uso
 
-```bat
-python cleanrush.py
-```
+1. Descarga la carpeta de la versión que quieras y ábrela.
+2. Ejecuta `CleanRush.exe`.
+3. Pulsa **Analizar** y revisa qué se va a borrar.
+4. Limpia a la papelera o de forma permanente.
 
-Con permisos de administrador (pide UAC, no se eleva solo):
+Para limpiar carpetas del sistema, cierra la aplicación y ábrela con **Ejecutar como
+administrador** (botón derecho sobre el `.exe`). La aplicación no se eleva sola.
 
-```bat
-run_as_admin.bat
-```
+La primera vez, Windows puede mostrar el aviso «Windows protegió su PC» porque el
+ejecutable no tiene firma digital. Pulsa **Más información → Ejecutar de todas formas**.
 
 ### Modo consola
 
+El ejecutable también acepta argumentos:
+
 ```bat
-python cleanrush.py --list-locations
-python cleanrush.py --scan --json
-python cleanrush.py --clean            REM simulación: no borra
-python cleanrush.py --clean --yes      REM borra de verdad
-python cleanrush.py --clean --yes --mode permanent
-python cleanrush.py --empty-recycle-bin --yes
+CleanRush.exe --list-locations
+CleanRush.exe --scan --json
+CleanRush.exe --clean            REM simulación: no borra
+CleanRush.exe --clean --yes      REM borra de verdad
+CleanRush.exe --clean --yes --mode permanent
+CleanRush.exe --empty-recycle-bin --yes
 ```
 
 `--location CLAVE`, `--min-age HORAS` y `--risky` limitan la operación.
 
+## Qué necesita
+
+- Windows 10 u 11, 64 bits.
+- Nada más. No hace falta Python ni instalar componentes.
+- Permisos de administrador solo para carpetas del sistema.
+
+## Tecnologías
+
+Hecho con **Python 3.10+** e interfaz **PyQt6**. La papelera, los discos y los permisos
+usan la API de Windows desde Python (`ctypes`). Los ajustes y el historial se guardan en
+JSON. El ejecutable se genera con **PyInstaller**.
+
 ## Versiones
+
+Cada versión está en su propia carpeta, con su README y su registro de cambios:
 
 | Versión | Estado | Documentación |
 | --- | --- | --- |
@@ -92,19 +108,17 @@ python cleanrush.py --empty-recycle-bin --yes
 | 2.0.0 | Conservada | [CleanRush-v2.0.0/README.md](CleanRush-v2.0.0/README.md) |
 | 1.0.1-beta | Histórica | [CleanRush-v1.0.1-beta/README.md](CleanRush-v1.0.1-beta/README.md) |
 
-La carpeta `exe/` contiene las compilaciones portables por versión.
-
 ## Estructura del repositorio
 
 ```
 README.md                   Este documento
-CleanRush-v1.0.1-beta/      Primera beta (ejecutable único)
-CleanRush-v2.0.0/           Reescritura completa: motor y interfaz separados
+exe/                        Ejecutables portables por versión (lo que se descarga)
+CleanRush-v1.0.1-beta/      Código de la primera beta
+CleanRush-v2.0.0/           Reescritura completa: motor e interfaz separados
 CleanRush-v2.0.1/           Correcciones de la 2.0
 CleanRush-v2.1.0/           Rediseño de la interfaz
 CleanRush-v2.2.0/           Página de discos
 CleanRush-v2.3.0/           Página de mapa de carpetas (versión actual)
-exe/                        Ejecutables portables por versión
 ```
 
 Dentro de cada versión: `cleanrush.py`, `cleanrush/core/` (motor sin Qt),
@@ -125,16 +139,6 @@ Dentro de cada versión: `cleanrush.py`, `cleanrush/core/` (motor sin Qt),
 
 Ajustes, historial e iconos generados viven en `%APPDATA%\CleanRush\`. La aplicación no
 usa la red y no envía datos a ningún sitio.
-
-## Pruebas
-
-```bat
-python -m unittest discover -s tests -p "test_*.py"
-python tests/smoke_gui.py
-```
-
-Las pruebas usan carpetas temporales propias y simulan la llamada a la papelera: no
-tocan archivos reales del sistema.
 
 ## Límites conocidos
 
