@@ -27,15 +27,15 @@ páginas que solo leen el disco: **Discos** y **Mapa**.
 
 | | |
 | --- | --- |
-| 🔍 **Analizar antes de limpiar** | Tabla con archivos, tamaño y avisos por ubicación. |
-| ♻️ **Papelera por defecto** | El borrado permanente pide confirmación. |
-| 🛡️ **Reglas de seguridad** | No borra raíces ni rutas del sistema, ni sigue enlaces simbólicos. |
-| 📁 **Catálogo de ubicaciones** | Sistema, usuario, navegadores y herramientas de desarrollo. |
-| 💽 **Discos** | Modelo, bus, salud, serie, firmware y volúmenes. |
-| 🗺️ **Mapa** | Qué carpetas ocupan el espacio, navegable y cancelable. |
-| 🕘 **Historial** | Limpiezas reales, exportables a CSV. |
-| 🎨 **Tema claro y oscuro** | Ajustes persistentes y aviso de permisos (UAC). |
-| ⌨️ **Modo consola** | Salida JSON para automatizar. |
+| **Analizar antes de limpiar** | Tabla con archivos, tamaño y avisos por ubicación. |
+| **Papelera por defecto** | El borrado permanente pide confirmación. |
+| **Reglas de seguridad** | No borra raíces ni rutas del sistema, ni sigue enlaces simbólicos. |
+| **Catálogo de ubicaciones** | Sistema, usuario, navegadores y herramientas de desarrollo. |
+| **Discos** | Modelo, bus, salud, serie, firmware y volúmenes. |
+| **Mapa** | Qué carpetas ocupan el espacio, navegable y cancelable. |
+| **Historial** | Limpiezas reales, exportables a CSV. |
+| **Tema claro y oscuro** | Ajustes persistentes y aviso de permisos (UAC). |
+| **Modo consola** | Salida JSON para automatizar. |
 
 ## 🧰 Tecnologías
 
