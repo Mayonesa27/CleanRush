@@ -25,6 +25,7 @@ páginas que solo leen el disco: **Discos** y **Mapa**.
 
 ## 🚀 Características
 
+| | |
 | --- | --- |
 | **Analizar antes de limpiar** | Tabla con archivos, tamaño y avisos por ubicación. |
 | **Papelera por defecto** | El borrado permanente pide confirmación. |
