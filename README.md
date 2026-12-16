@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/imagen1.png" alt="CleanRush" width="140">
+<img src="assets/imagen2.png" alt="CleanRush" width="140">
 
 # CleanRush
 
