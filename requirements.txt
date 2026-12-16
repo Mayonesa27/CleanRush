@@ -1,0 +1,2 @@
+# CleanRush solo necesita Qt para la interfaz; el motor usa la biblioteca estándar.
+PyQt6>=6.5
