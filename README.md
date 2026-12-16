@@ -1,29 +1,65 @@
-# CleanRush 2.3.0
+<div align="center">
 
-Limpiador de archivos temporales y cachés para Windows, con interfaz gráfica y modo
-consola. Analiza primero, enseña qué va a borrar y solo entonces limpia.
+<img src="CleanRush-v2.3.0/assets/imagen2.png" alt="CleanRush" width="140">
 
-## ✨ Características
+# CleanRush
 
-- **Página «Mapa»**: elige una unidad y mira qué carpetas ocupan su espacio, con tamaño,
-  proporción y número de archivos.
-- Doble clic en una carpeta para entrar, **Subir** para volver y **Abrir en el
-  Explorador** para ver la ruta actual.
-- El mapa solo lee tamaños: no borra nada, y el análisis se puede detener.
-- **Página «Discos»** con modelo, bus, salud, particiones y espacio de cada unidad.
-- **Papelera por defecto**, borrado permanente con confirmación y reglas de seguridad
-  por ruta.
-- **Historial** con exportación a CSV y **ajustes** persistentes.
+**Limpia tu PC sin borrar a ciegas.**
 
-## 🚀 Uso
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows11&logoColor=white)
+![64 bits](https://img.shields.io/badge/arquitectura-x64%20%2F%2064%20bits-4B5563?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyQt6](https://img.shields.io/badge/Interfaz-PyQt6-41CD52?style=flat-square)
+![Sin conexión](https://img.shields.io/badge/Red-no%20usada-f59e0b?style=flat-square)
 
-Doble clic en `CleanRush.exe`. Hace falta Windows 10 u 11 de 64 bits.
+Analiza primero. Te enseña qué va a borrar. Solo entonces limpia.
 
-Si una carpeta del sistema necesita permisos, la ventana lo avisa y ofrece un botón para
-reiniciar el programa como administrador.
+</div>
 
-## ⚠️ Límites conocidos
+---
 
-- Sin permisos de administrador no se pueden limpiar las carpetas del sistema.
-- Los archivos en uso pueden fallar; se cuentan como avisos.
-- No se eliminan las carpetas vacías que quedan tras la limpieza.
+## ✨ Qué hace
+
+Libera espacio eliminando temporales, cachés de navegadores y restos de actualizaciones.
+Antes de borrar calcula qué archivos y cuánto espacio hay, y te deja decidir. Incluye dos
+páginas que solo leen el disco: **Discos** y **Mapa**.
+
+## 🚀 Características
+
+| Caracteristica | Descripción |
+| --- | --- |
+| **Analizar antes de limpiar** | Tabla con archivos, tamaño y avisos por ubicación. |
+| **Papelera por defecto** | El borrado permanente pide confirmación. |
+| **Reglas de seguridad** | No borra raíces ni rutas del sistema, ni sigue enlaces simbólicos. |
+| **Catálogo de ubicaciones** | Sistema, usuario, navegadores y herramientas de desarrollo. |
+| **Discos** | Modelo, bus, salud, serie, firmware y volúmenes. |
+| **Mapa** | Qué carpetas ocupan el espacio, navegable y cancelable. |
+| **Historial** | Limpiezas reales, exportables a CSV. |
+| **Tema claro y oscuro** | Ajustes persistentes y aviso de permisos (UAC). |
+| **Modo consola** | Salida JSON para automatizar. |
+
+## 🧰 Tecnologías
+
+| Capa | Herramienta |
+| --- | --- |
+| Lenguaje | Python 3.10+ |
+| Interfaz | PyQt6 |
+| Sistema | `ctypes` (papelera, discos, permisos) |
+| Datos | JSON en `%APPDATA%\CleanRush\` |
+| Ejecutable | PyInstaller |
+
+## 📖 Uso
+
+1. Abre **CleanRush**.
+2. Pulsa **Analizar** y revisa qué se va a borrar.
+3. Limpia a la papelera o de forma permanente.
+
+> Para carpetas del sistema, ábrelo como administrador. La app no se eleva sola.
+
+---
+
+<div align="center">
+
+Hecho por [Mayonesa_72](https://github.com/Mayonesa27)
+
+</div>
